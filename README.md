@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚀 Developer Portfolio
 
 A modern, professional, and fully-featured developer portfolio built with React, Vite, and Tailwind CSS. Includes a backend API for email handling and contact form processing.
@@ -303,3 +304,6 @@ This project is open source and available under the MIT License.
 ---
 
 **Note**: Remember to replace all placeholder content before deployment!
+=======
+# portfolio
+>>>>>>> 594553b9874444306b97c8e3976c3e5b2ffc0f23
