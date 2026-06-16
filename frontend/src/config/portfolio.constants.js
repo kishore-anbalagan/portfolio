@@ -8,16 +8,15 @@ export const PORTFOLIO_CONFIG = {
     email: "2005akishore@gmail.com",
     phone: "+91 6374870746",
     location: "Namakkal",
-    resume: "/resume.pdf", // Add your resume to public folder
-    profileImage: "https://via.placeholder.com/300/2563eb/ffffff?text=Your+Photo"
+    resume: "https://drive.google.com/file/d/12jMI3pctcy3jsbkWiAR5znfjfQYjDkKa/view?usp=sharing", // Add your resume to public folder
+    profileImage: "https://drive.google.com/file/d/1viLgRfb-fatr5WafJ-0GB-p5Gm8Veo6e/view?usp=sharing"
   },
 
   // Social Links
   social: {
-    github: "https://github.com/yourusername",
-    linkedin: "https://linkedin.com/in/yourusername",
-    twitter: "https://twitter.com/yourusername",
-    email: "your.email@example.com",
+    github: "https://github.com/kishore-anbalagan",
+    linkedin: "https://linkedin.com/in/kishore-anbalagan",
+    email: "2005akishore@gmail.com",
     portfolio: "https://yourportfolio.com"
   },
 
