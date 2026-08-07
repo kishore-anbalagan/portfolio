@@ -1,146 +1,193 @@
-import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { HiExternalLink, HiCode } from 'react-icons/hi';
+import { FaGithub, FaLayerGroup } from 'react-icons/fa';
 import { PORTFOLIO_CONFIG } from '../config';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const Projects = () => {
-  const sectionRef = useRef(null);
+  const [activeCategory, setActiveCategory] = useState('All');
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
+  const categories = ['All', 'AI', 'Full Stack', 'AI & Full Stack', 'Frontend'];
 
-    gsap.from(sectionRef.current.querySelectorAll('.project-card'), {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 60%',
-      },
-      y: 100,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.15,
-      ease: 'power3.out',
-    });
-  }, []);
+  const filteredProjects = activeCategory === 'All'
+    ? PORTFOLIO_CONFIG.projects
+    : PORTFOLIO_CONFIG.projects.filter(p => p.category === activeCategory);
 
   return (
-    <section id="projects" ref={sectionRef} className="relative py-20 bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800" style={{ zIndex: 5 }}>
+    <section id="projects" className="relative py-24 bg-gradient-to-b from-blue-50/30 via-white to-gray-50 dark:from-indigo-950/30 dark:via-gray-900 dark:to-gray-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
+        
+        {/* Section Header */}
+        <motion.div
           className="text-center mb-12"
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Featured Projects</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            A selection of my recent work. Each project is a unique piece of development.
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/50 px-3 py-1 rounded-full">
+            Featured Portfolio
+          </span>
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mt-3 mb-4">
+            Featured <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Projects</span>
+          </h2>
+          <div className="w-24 h-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto rounded-full mb-6"></div>
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            A showcase of machine learning pipelines, full-stack platforms and web applications I've designed and engineered.
           </p>
         </motion.div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {PORTFOLIO_CONFIG.projects.map((project, index) => (
-            <motion.div 
-              key={index}
-              className="project-card group relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700"
-              whileHover={{ y: -10 }}
+
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                activeCategory === cat
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 scale-105'
+                  : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-500'
+              }`}
             >
-              {/* Project Image */}
-              <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
-                <motion.img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.5 }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              
-              {/* Project Content */}
-              <div className="p-6">
-                <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3 group-hover:text-primary dark:group-hover:text-blue-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
-                  {project.description}
-                </p>
-                
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.techStack.map((tech, techIndex) => (
-                    <motion.span
-                      key={techIndex}
-                      className="px-3 py-1 bg-blue-50 dark:bg-gray-700 text-blue-600 dark:text-blue-400 rounded-md text-sm font-medium"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Projects Grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.4 }}
+          >
+            {filteredProjects.map((project) => (
+              <motion.div
+                key={project.id}
+                className="group relative bg-white/80 dark:bg-gray-900/90 backdrop-blur-xl rounded-3xl overflow-hidden shadow-xl border border-gray-200/80 dark:border-gray-800 hover:shadow-2xl hover:border-blue-500/50 transition-all flex flex-col justify-between"
+                whileHover={{ y: -8 }}
+              >
+                <div>
+                  {/* Image Banner */}
+                  <div className="relative h-64 overflow-hidden bg-gray-900">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/20 to-transparent opacity-80" />
+                    
+                    {/* Category Badge */}
+                    <span className="absolute top-4 left-4 px-3 py-1 bg-blue-600/90 text-white text-xs font-bold uppercase tracking-wider rounded-lg backdrop-blur-md shadow-md">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="p-7">
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                      {project.description}
+                    </p>
+
+                    {/* Features list */}
+                    <div className="mb-6">
+                      <p className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-1">
+                        <FaLayerGroup className="text-blue-500" />
+                        <span>Key Highlights</span>
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.features.map((feat, i) => (
+                          <span
+                            key={i}
+                            className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-md text-xs font-medium"
+                          >
+                            ✓ {feat}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Tech Stack Pills */}
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.techStack.map((tech, techIdx) => (
+                        <span
+                          key={techIdx}
+                          className="px-3 py-1 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 rounded-lg text-xs font-semibold"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                
-                {/* Action Buttons */}
-                <div className="flex gap-4">
-                  <motion.a
-                    href={project.demoLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-blue-600 text-white rounded-lg font-medium group relative overflow-hidden"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <HiExternalLink className="w-5 h-5" />
-                    <span>Live Demo</span>
-                  </motion.a>
+
+                {/* Footer Buttons */}
+                <div className="p-7 pt-0 flex gap-4">
+                  {project.hasLiveDemo && project.demoLink ? (
+                    <motion.a
+                      href={project.demoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-semibold text-sm shadow-md shadow-blue-500/20 transition-all"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                    >
+                      <HiExternalLink className="text-base" />
+                      <span>Live Demo</span>
+                    </motion.a>
+                  ) : (
+                    <motion.a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-semibold text-sm shadow-md shadow-blue-500/20 transition-all"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                    >
+                      <HiCode className="text-base" />
+                      <span>View Code</span>
+                    </motion.a>
+                  )}
+                  
                   <motion.a
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gray-800 dark:bg-gray-700 text-white rounded-lg font-medium"
+                    className="flex items-center justify-center px-4 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-white rounded-xl font-semibold text-sm transition-all"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
+                    aria-label="GitHub Repository"
+                    title="View GitHub Repository"
                   >
-                    <HiCode className="w-5 h-5" />
-                    <span>GitHub</span>
+                    <FaGithub className="text-lg" />
                   </motion.a>
                 </div>
-              </div>
-              
-              {/* Glow Effect on Hover */}
-              <motion.div
-                className="absolute inset-0 -z-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-300"
-                style={{ transform: 'translate(0, 10px)' }}
-              />
-            </motion.div>
-          ))}
-        </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
-        {/* More Projects Note */}
-        <motion.div 
-          className="text-center mt-12"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            Want to see more? Check out my GitHub for additional projects!
-          </p>
+        {/* View All Projects Action */}
+        <div className="mt-16 text-center">
           <motion.a
-            href="#" // PLACEHOLDER: Add your GitHub profile link
+            href={PORTFOLIO_CONFIG.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-8 py-3 bg-gradient-to-r from-gray-800 to-gray-900 dark:from-gray-700 dark:to-gray-600 text-white rounded-lg font-medium"
-            whileHover={{ scale: 1.05, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3)' }}
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 dark:bg-gray-800 hover:bg-black dark:hover:bg-gray-750 text-white rounded-2xl font-bold shadow-xl text-base transition-all"
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            View All Projects
+            <FaGithub className="text-xl" />
+            <span>Explore More on GitHub</span>
           </motion.a>
-        </motion.div>
+        </div>
+
       </div>
     </section>
   );
