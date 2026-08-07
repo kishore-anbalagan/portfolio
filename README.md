@@ -1,6 +1,13 @@
+<<<<<<< HEAD
 # 🚀 Developer Portfolio
+=======
+<<<<<<< HEAD
+>>>>>>> c66c6406c6c1ca33acb5b42ae9e3e690c9977b83
 
-A modern, professional, and fully-featured developer portfolio built with React, Vite, and Tailwind CSS. Includes a backend API for email handling and contact form processing.
+# 🚀 Developer Portfolio
+# added profile 
+A modern porfolio hava been implemented
+A modern, professional and fully-featured developer portfolio built with React, Vite, and Tailwind CSS. Includes a backend API for email handling and contact form processing.
 
 ## ✨ Features
 
